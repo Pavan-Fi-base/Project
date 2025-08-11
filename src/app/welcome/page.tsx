@@ -42,7 +42,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 
 
-function RegressionPackContent() {
+function RegressionExecutionsContent() {
     const [activeSubmodule, setActiveSubmodule] = useState<string | null>(null);
     const [environment, setEnvironment] = useState<string>("");
     const [selectedSubmodule, setSelectedSubmodule] = useState<string | null>(null);
@@ -84,7 +84,7 @@ function RegressionPackContent() {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold mb-4">Regression pack</h2>
+      <h2 className="text-2xl font-bold mb-4">Regression Executions</h2>
 
       <div className="mb-6">
         <Select onValueChange={setEnvironment} value={environment}>
@@ -137,9 +137,9 @@ export default function WelcomePage() {
   const router = useRouter();
   const [username, setUsername] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [activeModule, setActiveModule] = useState("Regression pack");
+  const [activeModule, setActiveModule] = useState("Regression Executions");
 
-  const modules = ["Regression pack", "Module 2", "Module 3", "Module 4", "Module 5"];
+  const modules = ["Regression Executions", "Module 2", "Module 3", "Module 4", "Module 5"];
 
   useEffect(() => {
     const isLoggedIn = sessionStorage.getItem("isLoggedIn");
@@ -225,8 +225,8 @@ export default function WelcomePage() {
                 </Button>
             </header>
             <main className="p-4">
-              {activeModule === 'Regression pack' && <RegressionPackContent />}
-              {activeModule !== 'Regression pack' && (
+              {activeModule === 'Regression Executions' && <RegressionExecutionsContent />}
+              {activeModule !== 'Regression Executions' && (
                 <div>
                   <h2 className="text-xl font-semibold">Welcome to {activeModule}</h2>
                   <p className="text-muted-foreground mt-2">
