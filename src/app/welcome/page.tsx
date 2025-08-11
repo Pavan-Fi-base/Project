@@ -29,13 +29,43 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 
 
 function RegressionPackContent() {
-  const [activeSubmodule, setActiveSubmodule] = useState<string | null>(null);
-  const [environment, setEnvironment] = useState<string>("");
-  const submodules = ["ICT INBOUND", "ICT OUTBOUND", "DOMS", "DDMS", "Payroll"];
+    const [activeSubmodule, setActiveSubmodule] = useState<string | null>(null);
+    const [environment, setEnvironment] = useState<string>("");
+    const [selectedSubmodule, setSelectedSubmodule] = useState<string | null>(null);
+    const [isAlertOpen, setIsAlertOpen] = useState(false);
+  
+    const submodules = ["ICT INBOUND", "ICT OUTBOUND", "DOMS", "DDMS", "Payroll"];
+  
+    const handleSubmoduleClick = (submodule: string) => {
+      setSelectedSubmodule(submodule);
+      setIsAlertOpen(true);
+    };
+  
+    const handleConfirmExecute = () => {
+      if (selectedSubmodule) {
+        setActiveSubmodule(selectedSubmodule);
+      }
+      setIsAlertOpen(false);
+      setSelectedSubmodule(null);
+    };
+  
+    const handleCancelExecute = () => {
+      setIsAlertOpen(false);
+      setSelectedSubmodule(null);
+    };
 
   return (
     <div>
@@ -61,7 +91,7 @@ function RegressionPackContent() {
           <Card
             key={submodule}
             className={`cursor-pointer hover:shadow-lg transition-shadow ${activeSubmodule === submodule ? 'ring-2 ring-primary' : ''}`}
-            onClick={() => setActiveSubmodule(submodule)}
+            onClick={() => handleSubmoduleClick(submodule)}
           >
             <CardHeader>
               <CardTitle>{submodule}</CardTitle>
@@ -77,6 +107,20 @@ function RegressionPackContent() {
           </p>
         </div>
       )}
+       <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Execute {selectedSubmodule}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Do you want to Execute the same?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={handleCancelExecute}>No</AlertDialogCancel>
+            <AlertDialogAction onClick={handleConfirmExecute}>Yes</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
