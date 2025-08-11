@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -18,12 +19,36 @@ import {
 } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 
 function Module1Content() {
+  const [activeSubmodule, setActiveSubmodule] = useState<string | null>(null);
+  const submodules = ["Submodule 1", "Submodule 2", "Submodule 3", "Submodule 4"];
+
   return (
     <div>
       <h2 className="text-2xl font-bold mb-4">Module 1</h2>
-      <p>Content for Module 1 goes here.</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {submodules.map((submodule) => (
+          <Card
+            key={submodule}
+            className={`cursor-pointer hover:shadow-lg transition-shadow ${activeSubmodule === submodule ? 'ring-2 ring-primary' : ''}`}
+            onClick={() => setActiveSubmodule(submodule)}
+          >
+            <CardHeader>
+              <CardTitle>{submodule}</CardTitle>
+            </CardHeader>
+          </Card>
+        ))}
+      </div>
+      {activeSubmodule && (
+        <div className="mt-6 p-4 border rounded-lg">
+          <h3 className="text-xl font-semibold">Content for {activeSubmodule}</h3>
+          <p className="text-muted-foreground mt-2">
+            This is where the content for {activeSubmodule} will be displayed.
+          </p>
+        </div>
+      )}
     </div>
   );
 }
@@ -89,10 +114,10 @@ export default function WelcomePage() {
                         tooltip={moduleName}
                         isActive={activeModule === moduleName}
                         onClick={() => setActiveModule(moduleName)}
-                        size="lg"
+                        size="default"
                       >
                         <Box />
-                        <span className="font-bold">{moduleName}</span>
+                        <span className="font-normal">{moduleName}</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}
