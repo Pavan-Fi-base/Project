@@ -22,29 +22,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 function Module1Content() {
   return (
     <div className="space-y-4">
-        <h2 className="text-xl font-semibold">Module 1</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex flex-col space-y-2">
-                <label htmlFor="field1">Sample Field 1</label>
-                <input id="field1" type="text" className="border border-gray-300 rounded-md p-2" placeholder="Enter value for field 1" />
-            </div>
-            <div className="flex flex-col space-y-2">
-                <label htmlFor="field2">Sample Field 2</label>
-                <input id="field2" type="text" className="border border-gray-300 rounded-md p-2" placeholder="Enter value for field 2" />
-            </div>
-            <div className="flex flex-col space-y-2">
-                <label htmlFor="field3">Sample Field 3</label>
-                <input id="field3" type="text" className="border border-gray-300 rounded-md p-2" placeholder="Enter value for field 3" />
-            </div>
-            <div className="flex flex-col space-y-2">
-                <label htmlFor="field4">Sample Field 4</label>
-                <input id="field4" type="text" className="border border-gray-300 rounded-md p-2" placeholder="Enter value for field 4" />
-            </div>
-            <div className="flex flex-col space-y-2">
-                <label htmlFor="field5">Sample Field 5</label>
-                <input id="field5" type="text" className="border border-gray-300 rounded-md p-2" placeholder="Enter value for field 5" />
-            </div>
-        </div>
+      <h2 className="text-xl font-semibold">Module 1</h2>
+      <p className="text-muted-foreground mt-2">
+        This is the main content area for Module 1. You can start building your application here.
+      </p>
     </div>
   );
 }
