@@ -138,7 +138,7 @@ export default function WelcomePage() {
   const router = useRouter();
   const [username, setUsername] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [activeModule, setActiveModule] = useState("Regression Executions");
+  const [activeModule, setActiveModule] = useState<string | null>(null);
 
   const modules = ["Regression Executions", "Single File Execution", "Database Status Check", "PSh utilities", "Module 5"];
 
@@ -227,11 +227,19 @@ export default function WelcomePage() {
             </header>
             <main className="p-4">
               {activeModule === 'Regression Executions' && <RegressionExecutionsContent />}
-              {activeModule !== 'Regression Executions' && (
+              {activeModule && activeModule !== 'Regression Executions' && (
                 <div>
                   <h2 className="text-xl font-semibold">Welcome to {activeModule}</h2>
                   <p className="text-muted-foreground mt-2">
                       This is the main content area for {activeModule}. You can start building your application here.
+                  </p>
+                </div>
+              )}
+              {!activeModule && (
+                <div>
+                  <h2 className="text-xl font-semibold">Welcome, {username}!</h2>
+                  <p className="text-muted-foreground mt-2">
+                    Please select a module from the sidebar to get started.
                   </p>
                 </div>
               )}
