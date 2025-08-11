@@ -21,13 +21,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 
-function Module1Content() {
+function RegressionPackContent() {
   const [activeSubmodule, setActiveSubmodule] = useState<string | null>(null);
   const submodules = ["ICT INBOUND", "ICT OUTBOUND", "DOMS", "DDMS", "Payroll"];
 
   return (
     <div>
-      <h2 className="text-2xl font-bold mb-4">Module 1</h2>
+      <h2 className="text-2xl font-bold mb-4">Regression pack</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {submodules.map((submodule) => (
           <Card
@@ -58,9 +58,9 @@ export default function WelcomePage() {
   const router = useRouter();
   const [username, setUsername] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [activeModule, setActiveModule] = useState("Module 1");
+  const [activeModule, setActiveModule] = useState("Regression pack");
 
-  const modules = ["Module 1", "Module 2", "Module 3", "Module 4", "Module 5"];
+  const modules = ["Regression pack", "Module 2", "Module 3", "Module 4", "Module 5"];
 
   useEffect(() => {
     const isLoggedIn = sessionStorage.getItem("isLoggedIn");
@@ -146,8 +146,8 @@ export default function WelcomePage() {
                 </Button>
             </header>
             <main className="p-4">
-              {activeModule === 'Module 1' && <Module1Content />}
-              {activeModule !== 'Module 1' && (
+              {activeModule === 'Regression pack' && <RegressionPackContent />}
+              {activeModule !== 'Regression pack' && (
                 <div>
                   <h2 className="text-xl font-semibold">Welcome to {activeModule}</h2>
                   <p className="text-muted-foreground mt-2">
