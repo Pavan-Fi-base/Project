@@ -18,6 +18,42 @@ import {
 } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+function Module1Content() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Module 1</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="field1">Sample Field 1</Label>
+          <Input id="field1" placeholder="Enter value for field 1" />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="field2">Sample Field 2</Label>
+          <Input id="field2" placeholder="Enter value for field 2" />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="field3">Sample Field 3</Label>
+          <Input id="field3" placeholder="Enter value for field 3" />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="field4">Sample Field 4</Label>
+          <Input id="field4" placeholder="Enter value for field 4" />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="field5">Sample Field 5</Label>
+          <Input id="field5" placeholder="Enter value for field 5" />
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
 
 export default function WelcomePage() {
   const router = useRouter();
@@ -110,10 +146,15 @@ export default function WelcomePage() {
                 </Button>
             </header>
             <main className="p-4">
-                <h2 className="text-xl font-semibold">Welcome to {activeModule}</h2>
-                <p className="text-muted-foreground mt-2">
-                    This is the main content area for {activeModule}. You can start building your application here.
-                </p>
+              {activeModule === 'Module 1' && <Module1Content />}
+              {activeModule !== 'Module 1' && (
+                <div>
+                  <h2 className="text-xl font-semibold">Welcome to {activeModule}</h2>
+                  <p className="text-muted-foreground mt-2">
+                      This is the main content area for {activeModule}. You can start building your application here.
+                  </p>
+                </div>
+              )}
             </main>
         </SidebarInset>
     </SidebarProvider>
