@@ -18,14 +18,43 @@ import {
 } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 function Module1Content() {
   return (
     <div>
-      <h2 className="text-sm font-semibold">Module 1</h2>
-      <p className="text-muted-foreground mt-2">
-        Content for Module 1 goes here.
-      </p>
+      <h2 className="text-2xl font-bold mb-4">Module 1</h2>
+      <Accordion type="single" collapsible className="w-full">
+        <AccordionItem value="item-1">
+          <AccordionTrigger>Submodule 1</AccordionTrigger>
+          <AccordionContent>
+            Content for Submodule 1 goes here.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="item-2">
+          <AccordionTrigger>Submodule 2</AccordionTrigger>
+          <AccordionContent>
+            Content for Submodule 2 goes here.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="item-3">
+          <AccordionTrigger>Submodule 3</AccordionTrigger>
+          <AccordionContent>
+            Content for Submodule 3 goes here.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="item-4">
+          <AccordionTrigger>Submodule 4</AccordionTrigger>
+          <AccordionContent>
+            Content for Submodule 4 goes here.
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
     </div>
   );
 }
@@ -91,9 +120,10 @@ export default function WelcomePage() {
                         tooltip={moduleName}
                         isActive={activeModule === moduleName}
                         onClick={() => setActiveModule(moduleName)}
+                        size="lg"
                       >
                         <Box />
-                        <span className="text-2xl font-bold">{moduleName}</span>
+                        <span className="font-bold">{moduleName}</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}
