@@ -67,6 +67,11 @@ function RegressionPackContent() {
     const handleConfirmExecute = () => {
       if (selectedSubmodule) {
         setActiveSubmodule(selectedSubmodule);
+        // You can add execution logic here, for example:
+        toast({
+          title: `Executing ${selectedSubmodule}`,
+          description: `Running on ${environment.toUpperCase()} environment.`,
+        });
       }
       setIsAlertOpen(false);
       setSelectedSubmodule(null);
@@ -96,12 +101,12 @@ function RegressionPackContent() {
         </Select>
       </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {submodules.map((submodule) => (
           <Card
             key={submodule}
             className={`transition-shadow ${activeSubmodule === submodule ? 'ring-2 ring-primary' : ''} ${!environment ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:shadow-lg'}`}
-            onClick={() => handleSubmoduleClick(submodule)}
+            onClick={() => environment && handleSubmoduleClick(submodule)}
           >
             <CardHeader>
               <CardTitle>{submodule}</CardTitle>
@@ -109,14 +114,6 @@ function RegressionPackContent() {
           </Card>
         ))}
       </div>
-      {activeSubmodule && (
-        <div className="mt-6 p-4 border rounded-lg">
-          <h3 className="text-xl font-semibold">Content for {activeSubmodule} {environment && `on ${environment.toUpperCase()}`}</h3>
-          <p className="text-muted-foreground mt-2">
-            This is where the content for {activeSubmodule} will be displayed.
-          </p>
-        </div>
-      )}
        <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
