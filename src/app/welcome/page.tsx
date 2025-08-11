@@ -39,6 +39,7 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
+import { useToast } from "@/hooks/use-toast";
 
 
 function RegressionPackContent() {
@@ -46,10 +47,19 @@ function RegressionPackContent() {
     const [environment, setEnvironment] = useState<string>("");
     const [selectedSubmodule, setSelectedSubmodule] = useState<string | null>(null);
     const [isAlertOpen, setIsAlertOpen] = useState(false);
+    const { toast } = useToast();
   
     const submodules = ["ICT INBOUND", "ICT OUTBOUND", "DOMS", "DDMS", "Payroll"];
   
     const handleSubmoduleClick = (submodule: string) => {
+      if (!environment) {
+        toast({
+          variant: "destructive",
+          title: "Environment Not Selected",
+          description: "Please select an environment before executing a submodule.",
+        });
+        return;
+      }
       setSelectedSubmodule(submodule);
       setIsAlertOpen(true);
     };
@@ -90,7 +100,7 @@ function RegressionPackContent() {
         {submodules.map((submodule) => (
           <Card
             key={submodule}
-            className={`cursor-pointer hover:shadow-lg transition-shadow ${activeSubmodule === submodule ? 'ring-2 ring-primary' : ''}`}
+            className={`transition-shadow ${activeSubmodule === submodule ? 'ring-2 ring-primary' : ''} ${!environment ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:shadow-lg'}`}
             onClick={() => handleSubmoduleClick(submodule)}
           >
             <CardHeader>
