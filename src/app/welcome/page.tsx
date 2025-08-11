@@ -20,14 +20,43 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+
 
 function RegressionPackContent() {
   const [activeSubmodule, setActiveSubmodule] = useState<string | null>(null);
+  const [environment, setEnvironment] = useState<string>("");
   const submodules = ["ICT INBOUND", "ICT OUTBOUND", "DOMS", "DDMS", "Payroll"];
 
   return (
     <div>
       <h2 className="text-2xl font-bold mb-4">Regression pack</h2>
+
+      <div className="mb-6">
+        <Label htmlFor="environment-select" className="text-base font-medium">Environment</Label>
+        <Select onValueChange={setEnvironment} value={environment}>
+          <SelectTrigger id="environment-select" className="w-full md:w-[280px] mt-2">
+            <SelectValue placeholder="Select an environment" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              <SelectLabel>Environments</SelectLabel>
+              <SelectItem value="sit">SIT</SelectItem>
+              <SelectItem value="preprod">PREPROD</SelectItem>
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+      </div>
+      
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {submodules.map((submodule) => (
           <Card
@@ -43,7 +72,7 @@ function RegressionPackContent() {
       </div>
       {activeSubmodule && (
         <div className="mt-6 p-4 border rounded-lg">
-          <h3 className="text-xl font-semibold">Content for {activeSubmodule}</h3>
+          <h3 className="text-xl font-semibold">Content for {activeSubmodule} {environment && `on ${environment.toUpperCase()}`}</h3>
           <p className="text-muted-foreground mt-2">
             This is where the content for {activeSubmodule} will be displayed.
           </p>
