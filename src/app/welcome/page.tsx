@@ -18,43 +18,12 @@ import {
 } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 
 function Module1Content() {
   return (
     <div>
       <h2 className="text-2xl font-bold mb-4">Module 1</h2>
-      <Accordion type="single" collapsible className="w-full">
-        <AccordionItem value="item-1">
-          <AccordionTrigger>ICT INBOUND</AccordionTrigger>
-          <AccordionContent>
-            Content for ICT INBOUND goes here.
-          </AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="item-2">
-          <AccordionTrigger>Submodule 2</AccordionTrigger>
-          <AccordionContent>
-            Content for Submodule 2 goes here.
-          </AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="item-3">
-          <AccordionTrigger>Submodule 3</AccordionTrigger>
-          <AccordionContent>
-            Content for Submodule 3 goes here.
-          </AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="item-4">
-          <AccordionTrigger>Submodule 4</AccordionTrigger>
-          <AccordionContent>
-            Content for Submodule 4 goes here.
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
+      <p>Content for Module 1 goes here.</p>
     </div>
   );
 }
