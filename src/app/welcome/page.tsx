@@ -18,46 +18,14 @@ import {
 } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 function Module1Content() {
   return (
-    <div className="space-y-4">
+    <div>
       <h2 className="text-sm font-semibold">Module 1</h2>
-      <div className="space-y-4">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm font-medium">Submodule 1</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p>Content for Submodule 1 goes here.</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm font-medium">Submodule 2</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p>Content for Submodule 2 goes here.</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm font-medium">Submodule 3</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p>Content for Submodule 3 goes here.</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm font-medium">Submodule 4</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p>Content for Submodule 4 goes here.</p>
-          </CardContent>
-        </Card>
-      </div>
+      <p className="text-muted-foreground mt-2">
+        Content for Module 1 goes here.
+      </p>
     </div>
   );
 }
