@@ -23,7 +23,7 @@ import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 
 function Module1Content() {
   const [activeSubmodule, setActiveSubmodule] = useState<string | null>(null);
-  const submodules = ["ICT INBOUND", "ICT OUTBOUND", "Submodule 3", "Submodule 4"];
+  const submodules = ["ICT INBOUND", "ICT OUTBOUND", "DOMS", "Submodule 4"];
 
   return (
     <div>
