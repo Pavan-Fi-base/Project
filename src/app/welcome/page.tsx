@@ -31,9 +31,9 @@ function Module1Content() {
       <h2 className="text-2xl font-bold mb-4">Module 1</h2>
       <Accordion type="single" collapsible className="w-full">
         <AccordionItem value="item-1">
-          <AccordionTrigger>Submodule 1</AccordionTrigger>
+          <AccordionTrigger>ICT INBOUND</AccordionTrigger>
           <AccordionContent>
-            Content for Submodule 1 goes here.
+            Content for ICT INBOUND goes here.
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-2">
