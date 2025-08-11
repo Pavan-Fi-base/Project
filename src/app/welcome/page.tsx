@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Box, LogOut, PanelLeft } from "lucide-react";
+import { Box, LogOut } from "lucide-react";
 import {
   SidebarProvider,
   Sidebar,
@@ -23,6 +23,9 @@ export default function WelcomePage() {
   const router = useRouter();
   const [username, setUsername] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [activeModule, setActiveModule] = useState("Module 1");
+
+  const modules = ["Module 1", "Module 2", "Module 3", "Module 4", "Module 5"];
 
   useEffect(() => {
     const isLoggedIn = sessionStorage.getItem("isLoggedIn");
@@ -70,36 +73,18 @@ export default function WelcomePage() {
             </SidebarHeader>
             <SidebarContent>
                 <SidebarMenu>
-                    <SidebarMenuItem>
-                        <SidebarMenuButton tooltip="Module 1" isActive>
-                            <Box />
-                            <span>Module 1</span>
-                        </SidebarMenuButton>
+                  {modules.map((moduleName) => (
+                    <SidebarMenuItem key={moduleName}>
+                      <SidebarMenuButton
+                        tooltip={moduleName}
+                        isActive={activeModule === moduleName}
+                        onClick={() => setActiveModule(moduleName)}
+                      >
+                        <Box />
+                        <span>{moduleName}</span>
+                      </SidebarMenuButton>
                     </SidebarMenuItem>
-                    <SidebarMenuItem>
-                        <SidebarMenuButton tooltip="Module 2">
-                            <Box />
-                            <span>Module 2</span>
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
-                    <SidebarMenuItem>
-                        <SidebarMenuButton tooltip="Module 3">
-                            <Box />
-                            <span>Module 3</span>
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
-                    <SidebarMenuItem>
-                        <SidebarMenuButton tooltip="Module 4">
-                            <Box />
-                            <span>Module 4</span>
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
-                    <SidebarMenuItem>
-                        <SidebarMenuButton tooltip="Module 5">
-                            <Box />
-                            <span>Module 5</span>
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
+                  ))}
                 </SidebarMenu>
             </SidebarContent>
             <SidebarFooter>
@@ -125,9 +110,9 @@ export default function WelcomePage() {
                 </Button>
             </header>
             <main className="p-4">
-                <h2 className="text-xl font-semibold">Welcome to Module 1</h2>
+                <h2 className="text-xl font-semibold">Welcome to {activeModule}</h2>
                 <p className="text-muted-foreground mt-2">
-                    This is the main content area for Module 1. You can start building your application here.
+                    This is the main content area for {activeModule}. You can start building your application here.
                 </p>
             </main>
         </SidebarInset>
