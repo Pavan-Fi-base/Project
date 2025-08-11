@@ -18,14 +18,61 @@ import {
 } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 function Module1Content() {
   return (
     <div className="space-y-4">
-      <h2 className="text-xl font-semibold">Module 1</h2>
-      <p className="text-muted-foreground mt-2">
-        This is the main content area for Module 1. You can start building your application here.
-      </p>
+      <h2 className="text-2xl font-bold">Module 1</h2>
+      <Tabs defaultValue="submodule1" className="w-full">
+        <TabsList>
+          <TabsTrigger value="submodule1">Submodule 1</TabsTrigger>
+          <TabsTrigger value="submodule2">Submodule 2</TabsTrigger>
+          <TabsTrigger value="submodule3">Submodule 3</TabsTrigger>
+          <TabsTrigger value="submodule4">Submodule 4</TabsTrigger>
+        </TabsList>
+        <TabsContent value="submodule1">
+          <Card>
+            <CardHeader>
+              <CardTitle>Submodule 1</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p>Content for Submodule 1 goes here.</p>
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="submodule2">
+           <Card>
+            <CardHeader>
+              <CardTitle>Submodule 2</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p>Content for Submodule 2 goes here.</p>
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="submodule3">
+           <Card>
+            <CardHeader>
+              <CardTitle>Submodule 3</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p>Content for Submodule 3 goes here.</p>
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="submodule4">
+           <Card>
+            <CardHeader>
+              <CardTitle>Submodule 4</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p>Content for Submodule 4 goes here.</p>
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
