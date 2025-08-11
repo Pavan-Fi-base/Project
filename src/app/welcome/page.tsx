@@ -42,9 +42,8 @@ function RegressionPackContent() {
       <h2 className="text-2xl font-bold mb-4">Regression pack</h2>
 
       <div className="mb-6">
-        <Label htmlFor="environment-select" className="text-base font-medium">Environment</Label>
         <Select onValueChange={setEnvironment} value={environment}>
-          <SelectTrigger id="environment-select" className="w-full md:w-[280px] mt-2">
+          <SelectTrigger id="environment-select" className="w-full md:w-[280px]">
             <SelectValue placeholder="Select an environment" />
           </SelectTrigger>
           <SelectContent>
