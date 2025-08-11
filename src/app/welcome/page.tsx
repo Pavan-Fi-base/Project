@@ -139,7 +139,7 @@ export default function WelcomePage() {
   const [isLoading, setIsLoading] = useState(true);
   const [activeModule, setActiveModule] = useState("Regression Executions");
 
-  const modules = ["Regression Executions", "Module 2", "Module 3", "Module 4", "Module 5"];
+  const modules = ["Regression Executions", "Single File Execution", "Module 3", "Module 4", "Module 5"];
 
   useEffect(() => {
     const isLoggedIn = sessionStorage.getItem("isLoggedIn");
