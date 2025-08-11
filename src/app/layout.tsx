@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'PShlogin',
+  title: 'PSh login',
   description: 'Login using credentials from an Excel sheet.',
 };
 
