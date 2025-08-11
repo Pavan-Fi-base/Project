@@ -114,6 +114,20 @@ export default function LoginPage() {
   };
 
   function onSubmit(values: z.infer<typeof formSchema>) {
+    // Hardcoded admin check
+    if (values.username === 'admin' && values.password === 'admin') {
+      toast({
+        title: "Login Successful",
+        description: "Welcome, admin! Redirecting to your dashboard...",
+        variant: 'default',
+        className: "bg-accent text-accent-foreground border-accent-foreground/20"
+      });
+      sessionStorage.setItem("isLoggedIn", "true");
+      sessionStorage.setItem("username", 'admin');
+      router.push("/welcome");
+      return;
+    }
+
     if (users.length === 0) {
       toast({
         variant: "destructive",
@@ -154,11 +168,11 @@ export default function LoginPage() {
             <Sheet className="h-8 w-8" />
           </div>
           <CardTitle className="text-3xl font-bold font-headline">SheetCreds Login</CardTitle>
-          <CardDescription>Upload an Excel file with credentials to log in.</CardDescription>
+          <CardDescription>Use admin/admin or upload an Excel file with credentials to log in.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="file-upload">Credentials File</Label>
+            <Label htmlFor="file-upload">Credentials File (Optional)</Label>
             <div className="flex items-center space-x-2">
                 <Input id="file-upload" type="file" accept=".xlsx, .xls" onChange={handleFileChange} className="hidden" disabled={isParsing} />
                 <Label htmlFor="file-upload" className="w-full">
