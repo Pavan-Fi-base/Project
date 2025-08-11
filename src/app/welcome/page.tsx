@@ -23,11 +23,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 function Module1Content() {
   return (
     <div className="space-y-4">
-      <h2 className="text-2xl font-bold">Module 1</h2>
+      <h2 className="text-sm font-semibold">Module 1</h2>
       <div className="space-y-4">
         <Card>
           <CardHeader>
-            <CardTitle>Submodule 1</CardTitle>
+            <CardTitle className="text-sm font-medium">Submodule 1</CardTitle>
           </CardHeader>
           <CardContent>
             <p>Content for Submodule 1 goes here.</p>
@@ -35,7 +35,7 @@ function Module1Content() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Submodule 2</CardTitle>
+            <CardTitle className="text-sm font-medium">Submodule 2</CardTitle>
           </CardHeader>
           <CardContent>
             <p>Content for Submodule 2 goes here.</p>
@@ -43,7 +43,7 @@ function Module1Content() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Submodule 3</CardTitle>
+            <CardTitle className="text-sm font-medium">Submodule 3</CardTitle>
           </CardHeader>
           <CardContent>
             <p>Content for Submodule 3 goes here.</p>
@@ -51,7 +51,7 @@ function Module1Content() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Submodule 4</CardTitle>
+            <CardTitle className="text-sm font-medium">Submodule 4</CardTitle>
           </CardHeader>
           <CardContent>
             <p>Content for Submodule 4 goes here.</p>
@@ -125,7 +125,7 @@ export default function WelcomePage() {
                         onClick={() => setActiveModule(moduleName)}
                       >
                         <Box />
-                        <span>{moduleName}</span>
+                        <span className="text-2xl font-bold">{moduleName}</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}
