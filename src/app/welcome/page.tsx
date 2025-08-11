@@ -84,21 +84,22 @@ function RegressionExecutionsContent() {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold mb-4">Regression Executions</h2>
-
-      <div className="mb-6">
-        <Select onValueChange={setEnvironment} value={environment}>
-          <SelectTrigger id="environment-select" className="w-full md:w-[280px]">
-            <SelectValue placeholder="Select an environment" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              <SelectLabel>Environments</SelectLabel>
-              <SelectItem value="sit">SIT</SelectItem>
-              <SelectItem value="preprod">PREPROD</SelectItem>
-            </SelectGroup>
-          </SelectContent>
-        </Select>
+      <div className="flex justify-between items-center mb-4">
+        <h2 className="text-2xl font-bold">Regression Executions</h2>
+        <div className="w-full md:w-[280px]">
+          <Select onValueChange={setEnvironment} value={environment}>
+            <SelectTrigger id="environment-select">
+              <SelectValue placeholder="Select an environment" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectLabel>Environments</SelectLabel>
+                <SelectItem value="sit">SIT</SelectItem>
+                <SelectItem value="preprod">PREPROD</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        </div>
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
